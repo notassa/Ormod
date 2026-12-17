@@ -1,2 +1,2 @@
 # Ormod
-My personal orchestration model template for AI-assisted projects.
+Orchestration model template for AI-assisted projects.
