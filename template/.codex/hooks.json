@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ormod/guardrails/guard.py --tool codex",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
