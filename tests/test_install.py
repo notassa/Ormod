@@ -57,6 +57,32 @@ class Install(Project):
         self.assertFalse(os.path.exists(self.path("project")))
         self.assertEqual(get(self.path("for-ai", "dump.md")), "my idea\n")
 
+    def test_hooks_for_another_system_are_found_and_repaired(self):
+        self.do_install()
+        names = (".claude/settings.json", ".codex/hooks.json", ".gemini/settings.json")
+        good = {name: json.loads(get(self.path(name))) for name in names}
+        python = "python" if os.name == "nt" else "python3"
+        for name in names:
+            text = get(self.path(name)).replace(f'"{python} ', '"no-such-python ').replace(f'"{python}"', '"no-such-python"')
+            config = json.loads(text)
+            config["hooks"]["Other"] = [{"hooks": [{"type": "command", "command": "no-such-python mine.py é"}]}]
+            put(self.path(name), json.dumps(config))
+        done = self.ormod("check", "--no-tests")
+        self.assertEqual(done.returncode, 1)
+        self.assertEqual(done.stdout.count("guardrails are off"), 3, done.stdout)
+        self.assertEqual(self.ormod("sync").returncode, 0)
+        self.assertEqual(self.ormod("check", "--no-tests").returncode, 0)
+        for name in names:
+            config = json.loads(get(self.path(name)))
+            self.assertEqual(config["hooks"].pop("Other")[0]["hooks"][0]["command"], "no-such-python mine.py é")
+            self.assertEqual(config, good[name])
+
+    def test_sync_leaves_working_hooks_alone(self):
+        self.do_install()
+        before = self.snapshot()
+        self.assertEqual(self.ormod("sync").returncode, 0)
+        self.assertEqual(before, self.snapshot())
+
     def test_dry_run_writes_nothing(self):
         done = self.do_install("--dry-run")
         self.assertIn("Dry run", done.stdout)

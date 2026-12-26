@@ -11,7 +11,7 @@ Form your own view before you read the worker's.
 3. Inspect the actual change: the diff since the base commit, or the files in Scope.
 4. Run the Proof yourself. For a source checklist, open each source and compare. If a new test is meant to prove the change, confirm that it fails on the base commit for the right reason. Use a separate worktree or copy outside the project.
 5. Try to break it: edge cases, wrong inputs, and claims without support. Use scratch files outside the project.
-6. Check that every changed path is inside Scope. With git, run `python ormod/bin/ormod.py scope <task folder>`.
+6. Check that every changed path is inside Scope. With git, run `python ormod/bin/ormod.py scope <task folder>`, or `python3` if `python` is missing.
 7. Only now read `REPORT-<round>.md`. Check its claims against what you saw. Weigh anything under **Disputed** on its evidence.
 
 ## Judge two things separately

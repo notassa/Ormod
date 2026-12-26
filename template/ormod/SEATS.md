@@ -36,7 +36,7 @@ Inside one tool, use its own `ormod-worker` and `ormod-auditor` subagents. They 
 
 ## Before trusting the guardrails
 
-- **Python 3.9+** must be on the path. The guard needs it. Use `python3` where `python` does not exist.
+- **Python 3.9+** must be on the path. The guard needs it. After opening the project on a different system, run `ormod.py check`. If the hooks name the wrong Python command, `ormod.py sync` repairs them.
 - **Codex** asks you to review and trust project hooks before they run.
 - **Gemini CLI** treats changed project hooks as new and warns you.
 - **OpenCode** uses permission patterns in `opencode.jsonc`, not the guard script.

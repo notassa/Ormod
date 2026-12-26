@@ -38,6 +38,19 @@ The two intake trials used 68,225 and 69,488 tokens, including startup.
 
 `adopt.py` was also run on a copy of this repository. The first try archived `template/AGENTS.md`, which is part of the product, and 7 of 17 test parts failed. After the fix, all 57 tests passed from `project/`.
 
+## Linux
+
+Run on 26 December 2026 in the official `python:3.9` and `python:3.13` containers (Debian), as a normal user, with no `python` command available, only `python3`. Both versions gave the same results.
+
+| Check | Result |
+|---|---|
+| Full test suite | 60 of 60 passed. On Windows 59 passed, and one Linux-only test was skipped |
+| Installed hooks for Claude Code, Codex and Gemini CLI, run with simulated events | Three dangerous commands blocked and one safe command allowed, in each |
+| Install, then adopt a small git project | Its test passed from `project/`, and its script stayed executable |
+| Project installed on Windows, opened on Linux | `check` reported that the guardrails were off in all three tools. `sync` repaired them |
+
+Before this, a project moved from Windows to a system without `python` lost its guardrails, and `check` did not notice.
+
 ## Changed because of testing
 
 - `adopt.py` archives AI instruction files only near the top level. Deeper ones stay and are flagged.
@@ -53,7 +66,8 @@ The two intake trials used 68,225 and 69,488 tokens, including startup.
 - An orchestrator running a whole project from goal to finish.
 - The approaches `prototype first` and `staged`.
 - The new audit steps, such as checking that a new test fails on the base commit.
-- `adopt.py` on a large or long-lived project, with Git LFS, or on macOS and Linux.
+- `adopt.py` on a large or long-lived project, or with Git LFS.
+- Anything on macOS, and any AI tool running inside Linux.
 - Parallel workers.
 - Any role in Codex, Gemini CLI or OpenCode, and any mix of vendors.
 - The guard inside a live session. It was tested with simulated events.

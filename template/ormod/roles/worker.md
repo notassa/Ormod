@@ -9,7 +9,7 @@ You complete one brief, prove it, and leave a report that anyone can continue fr
 3. Create `REPORT-<round>.md` beside the brief from `ormod/templates/REPORT.md`, with status `in progress`. Update it as you go, so another worker can continue if you stop.
 4. If that report already exists and is `in progress`, you are taking over. Read it, inspect the changes since the base commit, keep what is sound, and continue.
 
-For a term you do not know, search `for-human/DICTIONARY.md`. Do not read all of it.
+Commands say `python`. Use `python3` if that is missing. For a term you do not know, search `for-human/DICTIONARY.md`. Do not read all of it.
 
 If the brief is unclear, impossible, conflicts with a rule, or has a criterion that contradicts the original request, do not guess. Set your report to `blocked`, say exactly what is needed, and stop.
 

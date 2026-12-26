@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,9 +30,9 @@ class Project(unittest.TestCase):
     install = True
 
     def setUp(self):
-        self._temp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-        self.addCleanup(self._temp.cleanup)
-        self.root = os.path.realpath(self._temp.name)
+        temp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, temp, ignore_errors=True)
+        self.root = os.path.realpath(temp)
         if self.install:
             done = self.do_install()
             self.assertEqual(done.returncode, 0, done.stderr)

@@ -162,7 +162,7 @@ class Survey:
 
     def from_disk(self):
         for folder, folders, names in os.walk(self.old):
-            here = os.path.relpath(folder, self.old).replace("\\", "/")
+            here = os.path.relpath(folder, self.old).replace(os.sep, "/")
             prefix = "" if here == "." else here + "/"
             for name in sorted(folders):
                 path = os.path.join(folder, name)
