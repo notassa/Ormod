@@ -1,5 +1,6 @@
 import hashlib
 import os
+import shutil
 import sys
 import unittest
 
@@ -140,6 +141,22 @@ class Adopt(Project):
         self.assertIn("`template/AGENTS.md` stays in `project/`", get(self.at("ormod", "archive", "ANALYSIS.md")))
         for name in ("old-github--copilot-instructions.md", "old-GEMINI.md"):
             self.assertTrue(os.path.isfile(self.at("ormod", "archive", name)), name)
+
+    @unittest.skipIf(os.name == "nt", "Windows does not allow these names")
+    def test_linux_file_names(self):
+        for git in (True, False):
+            with self.subTest(git=git):
+                self.make({"a\\b.txt": "slash\n", "c\\d/e.txt": "folder\n", "Read.txt": "1\n", "read.txt": "2\n", 'q"uo\nte.txt': "3\n"}, git=git)
+                os.symlink("Read.txt", os.path.join(self.old, "link.txt"))
+                with open(os.path.join(os.fsencode(self.old), b"bad\xff.txt"), "w") as f:
+                    f.write("4\n")
+                self.build()
+                for name, text in {"a\\b.txt": "slash\n", "c\\d/e.txt": "folder\n", "Read.txt": "1\n", "read.txt": "2\n", 'q"uo\nte.txt': "3\n"}.items():
+                    self.assertEqual(get(self.at("project", *name.split("/"))), text)
+                self.assertTrue(os.path.isfile(os.path.join(os.fsencode(self.new), b"project", b"bad\xff.txt")))
+                self.assertIn("`link.txt`: a link", get(self.at("ormod", "archive", "ANALYSIS.md")))
+                shutil.rmtree(self.old)
+                shutil.rmtree(self.new)
 
     def test_choices_can_be_changed(self):
         self.make({"TODO.md": "used by the app\n", "docs/old/a.md": "old\n"})

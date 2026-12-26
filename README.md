@@ -13,15 +13,31 @@ The files are written so that agents from different vendors can share the work, 
 
 ## Install
 
-You need Python 3.9 or newer. From this folder:
+You need Python 3.9 or newer. From this folder, on Windows:
 
 ```powershell
 python install.py "C:\path\to\your\project"
 ```
 
+On Linux or macOS, use `python3` here and in every command below:
+
+```bash
+python3 install.py ~/path/to/your/project
+```
+
 The installer never replaces your files. If you already have an `AGENTS.md` or `CLAUDE.md`, it adds a short marked block. It lists any other file it left alone, and tool settings on that list need merging by hand for the guardrails to work. Add `--dry-run` to preview.
 
 You can also copy everything inside `template/`, including the hidden folders. On macOS or Linux, use the installer, since it sets the right Python command.
+
+### Moving a project between systems
+
+The guardrails start with `python` on Windows and `python3` elsewhere. If that command is missing on your computer, the guard cannot start. After opening the project on another system, run:
+
+```powershell
+python ormod/bin/ormod.py check
+```
+
+If it says the guardrails are off, run `ormod.py sync` to repair the hook files. If Windows and Linux users share one repository, they may keep changing that line back and forth, unless every computer has a command both can use.
 
 ## Or adopt an existing work folder
 
@@ -86,6 +102,7 @@ Other commands: `ormod.py new`, `dump`, `status`, `check`, `scope` and `sync`. R
 
 - **Guardrails catch mistakes. They are not a sandbox.** Pattern matching can be bypassed, so keep your tool's own permission prompts on.
 - **Only Claude has run the roles so far.** The Codex, Gemini CLI and OpenCode files follow their official documentation of December 2026, but have not been run in those tools. The guard was tested with simulated events, not inside a live session of any tool. Try a harmless blocked command first, such as `git push --force --dry-run`.
+- **Tested on Windows and Linux, not macOS.** Linux was tested in containers with Python 3.9 and 3.13.
 - **Codex needs you to trust the project's hooks** before they run.
 - **Auditing costs tokens.** In our small trial, worker plus auditor used about 2.3 times the tokens of one agent, and both results were correct. Use the full process where a mistake would cost more. See [the trials](docs/research/trials.md).
 

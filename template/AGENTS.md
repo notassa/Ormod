@@ -21,5 +21,5 @@ This project uses ORMOD: roles, rules and handoffs live in files, so any agent c
 | Reusable scripts | `ormod/scripts/INDEX.md` |
 | How handoffs work | `ormod/PROTOCOL.md` |
 
-Load a file only when you need it.
+Commands here say `python`. Use `python3` if that is missing. Load a file only when you need it.
 <!-- ORMOD:END -->

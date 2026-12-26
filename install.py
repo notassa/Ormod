@@ -25,7 +25,7 @@ def template_files():
         folders[:] = sorted(d for d in folders if d not in ("__pycache__", ".logs"))
         for name in sorted(names):
             if not name.endswith(".pyc"):
-                yield os.path.relpath(os.path.join(folder, name), SOURCE).replace("\\", "/")
+                yield os.path.relpath(os.path.join(folder, name), SOURCE).replace(os.sep, "/")
 
 
 def main():
