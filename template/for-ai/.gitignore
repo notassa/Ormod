@@ -1,0 +1,3 @@
+# Your private drop folder. Git ignores everything here except this file.
+*
+!.gitignore

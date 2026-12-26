@@ -1,0 +1,23 @@
+{
+  "context": {
+    "fileName": [
+      "AGENTS.md",
+      "GEMINI.md"
+    ]
+  },
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command|write_file|replace",
+        "hooks": [
+          {
+            "name": "ormod-guard",
+            "type": "command",
+            "command": "python ormod/guardrails/guard.py --tool gemini",
+            "timeout": 20000
+          }
+        ]
+      }
+    ]
+  }
+}
